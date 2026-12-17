@@ -284,15 +284,6 @@ p {
   border-radius: 16px;
 }
 
-.image-wrapper {
-  position: relative;
-  display: inline-block;
-  width: 100%;
-  max-height: 400px;
-  overflow: hidden;
-  padding-bottom: 22px;
-}
-
 /* =============================================
    SKELETON LOADERS
    ============================================= */

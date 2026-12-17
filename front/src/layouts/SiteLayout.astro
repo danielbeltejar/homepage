@@ -46,11 +46,11 @@ const socialImage = new URL(optimizedCard.src, Astro.url).href;
     <meta name="msapplication-TileColor" content="#f8f7f2" />
     <meta name="theme-color" content="#f8f7f2" />
     <meta name="description" content={description} />
-    <meta property="og:title" content="Daniel Beltejar" />
+    <meta property="og:title" content={Astro.props.title ?? 'Daniel Beltejar'} />
     <meta property="og:image" content={socialImage} />
     <meta property="og:description" content="Homepage" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Daniel Beltejar" />
+    <meta name="twitter:title" content={Astro.props.title ?? 'Daniel Beltejar'} />
     <meta name="twitter:description" content="Homepage" />
     <meta name="twitter:image:src" content={socialImage} />
     <title>{title}</title>
@@ -64,6 +64,16 @@ const socialImage = new URL(optimizedCard.src, Astro.url).href;
     <script is:inline>
       let preservedScrollPosition = null;
 
+      function scrollToPostOnMobile() {
+        if (location.hash || !window.matchMedia('(max-width: 768px)').matches) return;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.querySelector('[data-scroll-to-post]')?.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth' });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') scrollToPostOnMobile();
+      }, { once: true });
+
       document.addEventListener('astro:before-preparation', (event) => {
         preservedScrollPosition = event.navigationType === 'traverse'
           ? null
@@ -76,11 +86,11 @@ const socialImage = new URL(optimizedCard.src, Astro.url).href;
         const position = preservedScrollPosition;
         preservedScrollPosition = null;
         window.scrollTo({ ...position, behavior: 'instant' });
+        scrollToPostOnMobile();
       });
     </script>
   </head>
   <body class="bg-[#eae1d2] text-accent">
-    <noscript>You need to enable JavaScript to run this app.</noscript>
     <slot />
   </body>
 </html>

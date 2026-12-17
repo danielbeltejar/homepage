@@ -30,7 +30,8 @@
     "prebuild": "node scripts/compress-videos.js && node scripts/optimize-images.mjs",
     "preview": "astro preview --host 0.0.0.0 --port 3000",
     "typecheck": "astro check",
-    "test": "vitest"
+    "test": "vitest",
+    "test:ssr": "node scripts/test-post-ssr.mjs"
   },
   "devDependencies": {
     "@astrojs/node": "^11.1.9",

@@ -1,8 +1,10 @@
 ---
-import SiteLayout from '../layouts/SiteLayout.astro';
-import HomePageIsland from '../components/HomePageIsland';
+import PageLayout from '../layouts/PageLayout.astro';
+import Projects from '../components/Projects';
+import Certifications from '../components/Certifications';
 ---
 
-<SiteLayout>
-  <HomePageIsland page="home" client:load transition:persist="homepage-island" />
-</SiteLayout>
+<PageLayout>
+  <Projects client:load />
+  <Certifications client:load />
+</PageLayout>
