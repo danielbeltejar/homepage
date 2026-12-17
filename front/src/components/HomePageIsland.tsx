@@ -1,16 +1,6 @@
 import { useEffect, useState } from 'react';
 import { initializeClarity } from '../analytics/clarity';
 import Layout from './Layout';
-import Post from './Post';
-import Posts from './Posts';
-import Projects from './Projects';
-
-type Page = 'home' | 'posts' | 'post';
-
-interface HomePageIslandProps {
-  page?: Page;
-  filename?: string;
-}
 
 function readStoredBoolean(key: string, fallback: boolean) {
   try {
@@ -21,7 +11,7 @@ function readStoredBoolean(key: string, fallback: boolean) {
   }
 }
 
-export default function HomePageIsland({ page = 'home', filename }: HomePageIslandProps) {
+export default function HomePageIsland() {
   const isDevelopment = import.meta.env.MODE === 'development';
   const [showOutlines, setShowOutlines] = useState(isDevelopment);
 
@@ -51,14 +41,8 @@ export default function HomePageIsland({ page = 'home', filename }: HomePageIsla
     return () => media.removeEventListener('change', applyTheme);
   }, []);
 
-  const content = page === 'home'
-    ? <Projects />
-    : page === 'posts'
-      ? <Posts />
-      : <Post filename={filename} />;
-
   return (
-    <div className="flex flex-col items-center">
+    <>
       {isDevelopment && (
         <button
           onClick={() => setShowOutlines((current) => !current)}
@@ -68,7 +52,7 @@ export default function HomePageIsland({ page = 'home', filename }: HomePageIsla
           {showOutlines ? '🔲 Hide Outlines' : '⬜ Show Outlines'}
         </button>
       )}
-      <Layout showCertifications={page === 'home'}>{content}</Layout>
-    </div>
+      <Layout />
+    </>
   );
 }

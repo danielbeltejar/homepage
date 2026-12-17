@@ -1,16 +1,7 @@
-import React, { useEffect, useRef } from 'react';
-import type { ReactNode } from 'react';
+import { useEffect, useRef } from 'react';
 import Header from './Header';
 import Hero from './Hero';
-import Certifications from './Certifications';
-import Footer from './Footer';
-
-interface LayoutProps {
-  children: ReactNode;
-  showCertifications?: boolean;
-}
-
-const Layout: React.FC<LayoutProps> = ({ children, showCertifications = false }) => {
+const Layout = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -49,14 +40,9 @@ const Layout: React.FC<LayoutProps> = ({ children, showCertifications = false })
         <div className="orb-3"></div>
       </div>
       <div className="dot-grid"></div>
-      <div className="App flex flex-col text-accent text-11 lg:w-[740px] w-full">
-        <div className="shadow-elevated rounded-b-2xl overflow-hidden inner-glow">
-          <Header />
-          <Hero />
-        </div>
-        {children}
-        {showCertifications && <Certifications />}
-        <Footer />
+      <div className="shadow-elevated rounded-b-2xl overflow-hidden inner-glow">
+        <Header />
+        <Hero />
       </div>
     </>
   );

@@ -1,10 +1,55 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
-import HomePageIsland from '../../components/HomePageIsland';
+import PostMarkdown from '../../components/PostMarkdown';
+import PageLayout from '../../layouts/PageLayout.astro';
+import SectionHeader from '../../components/SectionHeader';
 
 const { filename } = Astro.params;
+let post: { title: string; content: string; date?: string } | undefined;
+let status = 404;
+
+if (filename && /^[a-z0-9]+(?:[-_][a-z0-9_-]*[a-z0-9])?$/.test(filename)) {
+  try {
+    const origin = process.env.POSTS_API_ORIGIN ?? (import.meta.env.DEV ? 'http://localhost:8001' : '');
+    const response = await fetch(new URL(`/posts/${filename}.md`, origin), {
+      redirect: 'error',
+      signal: AbortSignal.timeout(5000),
+    });
+    if (response.ok) {
+      const data = await response.json();
+      if (typeof data?.title !== 'string' || !data.title.trim() || typeof data.content !== 'string') {
+        throw new Error('Invalid post response');
+      }
+      post = { title: data.title, content: data.content, date: typeof data.date === 'string' ? data.date : undefined };
+      status = 200;
+    } else if (response.status !== 404) {
+      status = 502;
+    }
+  } catch {
+    status = 502;
+  }
+}
+
+Astro.response.status = status;
+const title = post?.title ?? (status === 404 ? 'Post not found' : 'Post temporarily unavailable');
 ---
 
-<SiteLayout title="Post · Daniel Beltejar">
-  <HomePageIsland page="post" filename={filename} client:load transition:persist="homepage-island" />
-</SiteLayout>
+<PageLayout title={`${title} · Daniel Beltejar`}>
+  <main class="bg-window mt-16 mb-16 p-10 shadow-elevated rounded-2xl">
+    {post ? (
+      <article>
+        <header id="content" data-scroll-to-post class="flex flex-col align-middle items-start mt-xs group w-full">
+          <SectionHeader title={title} link="#content" as="h1" client:load />
+          {post.date && <p class="text-accent">At <time datetime={post.date}>{post.date}</time></p>}
+        </header>
+        <div class="mt-4 mb-10 post prose prose-strong:text-accent prose-code:text-accent prose-headings:text-accent prose-a:text-accent text-accent">
+          <PostMarkdown content={post.content} />
+        </div>
+      </article>
+    ) : (
+      <>
+        <h1 class="text-accent font-bold text-2xl">{title}</h1>
+        <p class="mt-4"><a class="text-accent underline" href="/posts">Back to the blog</a></p>
+      </>
+    )}
+  </main>
+</PageLayout>

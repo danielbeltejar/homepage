@@ -68,6 +68,7 @@ services:
       - ./front/package.json:/app/package.json
     environment:
       - NODE_ENV=development
+      - POSTS_API_ORIGIN=http://posts:8000
     restart: unless-stopped
 
 volumes:
