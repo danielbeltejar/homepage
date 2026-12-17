@@ -7,7 +7,7 @@ cryptography==50.0.0
 fastapi==0.141.1
 h11==0.16.0
 idna==3.10
-msgpack==1.2.1
+msgpack==1.2.3
 pydantic==2.14.1
 python-jose[cryptography]==3.5.0
 PyYAML==6.0.2
