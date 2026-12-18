@@ -4,7 +4,8 @@ import FilterPills from './FilterPills';
 import { useFilter } from '../hooks/useFilter';
 import { faMicrosoft, faLinux } from '@fortawesome/free-brands-svg-icons';
 import { faCertificate, faBridge } from '@fortawesome/free-solid-svg-icons';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence, domAnimation, LazyMotion } from 'framer-motion';
+import * as m from 'framer-motion/m';
 
 const certifications = [
   {
@@ -93,22 +94,24 @@ const Certifications = () => {
       />
 
       <div className="h-full flex justify-center w-full">
-        <motion.div
-          className="min-h-[316px] lg:min-h-[188px] grid grid-cols-1 content-start justify-start lg:grid-cols-2 gap-5 w-full"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          <AnimatePresence>
-            {displayItems.map((cert) => (
-              <CertificationCard
-                key={cert.name}
-                {...cert}
-                variants={itemVariants}
-              />
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        <LazyMotion features={domAnimation}>
+          <m.div
+            className="min-h-[316px] lg:min-h-[188px] grid grid-cols-1 content-start justify-start lg:grid-cols-2 gap-5 w-full"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            <AnimatePresence>
+              {displayItems.map((cert) => (
+                <CertificationCard
+                  key={cert.name}
+                  {...cert}
+                  variants={itemVariants}
+                />
+              ))}
+            </AnimatePresence>
+          </m.div>
+        </LazyMotion>
       </div>
     </div>
   );

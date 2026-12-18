@@ -10,9 +10,11 @@ describe('Button', () => {
   });
 
   test('renders with icon', () => {
-    render(<Button icon={faHome} />);
-    const link = document.querySelector('a');
-    expect(link).toBeInTheDocument();
+    render(<Button icon={faHome} text="Home" url="/" />);
+    const svg = screen.getByRole('link', { name: 'Home' }).querySelector('svg');
+    expect(svg).toHaveAttribute('aria-hidden', 'true');
+    expect(svg).toHaveAttribute('viewBox', `0 0 ${faHome.icon[0]} ${faHome.icon[1]}`);
+    expect(svg?.querySelector('path')).toHaveAttribute('d', faHome.icon[4]);
   });
 
   test('calls onClick when clicked', () => {

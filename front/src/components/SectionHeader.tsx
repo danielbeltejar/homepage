@@ -1,6 +1,6 @@
 import React from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLink } from '@fortawesome/free-solid-svg-icons';
+import Icon from './Icon';
 
 interface SectionHeaderProps {
     title: string;
@@ -19,7 +19,7 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({ title, link, as: Heading 
             <a href={link} aria-label={`Link to ${title}`}
                 className="text-accent opacity-0 absolute group-hover:opacity-100 focus:opacity-100 transition-opacity duration-300"
                 onClick={handleClick}>
-                <FontAwesomeIcon icon={faLink} className="h-3 w-auto shrink-0" />
+                <Icon icon={faLink} className="h-3 w-auto shrink-0" />
             </a>
             <Heading className="text-accent font-bold text-2xl group-hover:cursor-pointer group-hover:pl-7 group-hover:underline underline-offset-4 transition-all duration-300"
                 onClick={handleClick}>{title}</Heading>

@@ -21,7 +21,8 @@ WORKDIR /app
 
 COPY --from=build --chown=node:node /app/dist ./dist
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
+COPY --from=build --chown=node:node /app/server.mjs ./server.mjs
 
 EXPOSE 8080
 
-CMD ["./dist/server/entry.mjs"]
+CMD ["./server.mjs"]
