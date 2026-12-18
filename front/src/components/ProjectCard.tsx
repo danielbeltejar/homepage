@@ -5,6 +5,7 @@ import Button from './Button';
 
 interface ProjectProps {
   videoSrc: string;
+  posterSrc?: string;
   description: string;
   technologies: string[];
   visitLink: string;
@@ -12,9 +13,9 @@ interface ProjectProps {
   postLink: string;
 }
 
-const ProjectCard = ({ videoSrc, description, technologies, visitLink, githubLink, postLink }: ProjectProps) => {
+const ProjectCard = ({ videoSrc, posterSrc, description, technologies, visitLink, githubLink, postLink }: ProjectProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const posterSrc = videoSrc
+  const poster = posterSrc ?? videoSrc
     .replace('/assets/videos/', '/assets/images/')
     .replace(/\.(webm|mp4)$/i, '.jpg');
 
@@ -53,7 +54,7 @@ const ProjectCard = ({ videoSrc, description, technologies, visitLink, githubLin
           muted
           playsInline
           preload="none"
-          poster={posterSrc}
+          poster={poster}
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
         >
           <source src={videoSrc} type="video/webm" />

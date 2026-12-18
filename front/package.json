@@ -7,8 +7,8 @@
     "@fortawesome/fontawesome-svg-core": "^6.7.2",
     "@fortawesome/free-brands-svg-icons": "^6.7.2",
     "@fortawesome/free-solid-svg-icons": "^6.7.2",
-    "@fortawesome/react-fontawesome": "^0.2.2",
     "clsx": "2.1.1",
+    "compression": "1.8.2",
     "devalue": "6.0.3",
     "framer-motion": "^12.0.0",
     "html-escaper": "3.0.3",
@@ -29,6 +29,7 @@
     "build": "astro check && astro build",
     "prebuild": "node scripts/compress-videos.js && node scripts/optimize-images.mjs",
     "preview": "astro preview --host 0.0.0.0 --port 3000",
+    "start": "node server.mjs",
     "typecheck": "astro check",
     "test": "vitest",
     "test:ssr": "node scripts/test-post-ssr.mjs"

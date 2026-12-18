@@ -20,19 +20,28 @@ npm install
 npm run dev
 ```
 
-Build and serve the standalone SSR output with:
+Build and serve the SSR output with the same HTTP compression as production:
 
 ```bash
 npm run build
-npm run preview
+HOST=127.0.0.1 PORT=3000 npm start
 ```
 
 After building, `npm run test:ssr` verifies the initial HTML and error responses
-against a local posts API fixture.
+against a local posts API fixture, along with compression and video range requests.
 
 `npm run build` also creates responsive WebP variants under the ignored
 `public/assets/optimized/` directory. Interactive controls use the existing
 Tailwind palette and component styles directly.
+
+The chatbot card uses audio-free previews. To regenerate them after updating the
+originals, copy the video stream without re-encoding so the frames stay identical:
+
+```bash
+cd public/assets/videos
+ffmpeg -i chatbot.webm -map 0:v:0 -c:v copy -an previews/chatbot.webm
+ffmpeg -i chatbot.mp4 -map 0:v:0 -c:v copy -an -movflags +faststart previews/chatbot.mp4
+```
 
 ## Runtime checks
 
