@@ -6,11 +6,11 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from middleware.auth import create_access_token, get_current_user
 from models.auth import LoginRequest, TokenResponse, UserResponse
 
-ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "admin")
-ADMIN_PASSWORD_HASH = os.environ.get(
-    "ADMIN_PASSWORD_HASH",
-    _bcrypt.hashpw(b"admin", _bcrypt.gensalt()).decode(),
-)
+ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME")
+ADMIN_PASSWORD_HASH = os.environ.get("ADMIN_PASSWORD_HASH")
+
+if not ADMIN_USERNAME or not ADMIN_PASSWORD_HASH:
+    raise RuntimeError("ADMIN_USERNAME and ADMIN_PASSWORD_HASH must be configured")
 
 auth_router = APIRouter(prefix="/auth", tags=["auth"])
 
